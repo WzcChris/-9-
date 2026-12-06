@@ -72,13 +72,24 @@ main:before{display:none}
 
 .album-lyrics{display:grid;place-items:center;min-height:4.6em;position:relative;isolation:isolate;overflow:hidden;color:#f5f1dc;font-size:clamp(17px,3.8vw,23px);font-weight:550}
 .album-lyrics .cue{grid-area:1/1;display:block;width:100%;opacity:0;line-height:1.55;will-change:transform,opacity;pointer-events:none}
+
+.album-lyrics{row-gap:.45rem;align-content:center;min-height:5.7em;padding:.5em 10px .75em}
+.album-lyrics .cue{position:relative;align-self:center;line-height:1.65;font-weight:500;letter-spacing:.065em;will-change:opacity}
+.lyric-glyph{display:inline-block;position:relative;color:#a0afa5}
+.lyric-glyph::after{content:attr(data-glyph);position:absolute;inset:0;color:#fff2d2;clip-path:inset(0 var(--unlit,100%) 0 0);pointer-events:none}
+.lyric-glyph.hot{color:#bfbdab;text-shadow:0 0 .45em #efcd8f88;transform:translateY(-.055em)}
+.lyric-wave{display:flex;align-items:center;justify-content:center;gap:2px;grid-row:2;height:12px;pointer-events:none}
+.lyric-wave i{width:2px;border-radius:1px;background:#92a49655}
+.lyric-wave i.sung{background:#baab86}
+.lyric-wave i.head{background:#fff1c6;box-shadow:0 0 5px #eac588}
+@media(prefers-reduced-motion:reduce){.lyric-glyph.hot{transform:none;text-shadow:none}.lyric-wave{visibility:hidden}}
 </style><script defer src="vendor/three.min.js"></script><script defer src="paper.js"></script></head><body><audio id="bgm" src="music/story-of-time.mp3" preload="auto" autoplay loop></audio>
 <script>document.getElementById('bgm').play().catch(()=>{});</script>
 <div class="album-layout"><aside class="soundtrack" aria-label="纪念册音乐">
 <button class="record-player" id="song" type="button" aria-controls="bgm" aria-label="播放光阴的故事">
 <span class="vinyl" aria-hidden="true"><i></i></span>
 <span class="track"><strong>光阴的故事</strong><small>罗大佑</small></span>
-<span class="transport" aria-hidden="true"></span></button></aside><main><section class="cover" id="cover"><p>北京市师达中学</p><div class="coverprint"><img src="photos/campus-2353.webp" alt="雪中的师达学校教学楼" fetchpriority="high"></div><h1>班级纪念册</h1><p>2007 届 9 班</p><button id="enter">进入相册</button></section><section class="page" id="page" hidden><div class="head"><button id="back">返回封面</button></div><figure class="photo"><div id="spread"></div><figcaption id="caption"></figcaption></figure><div class="last" id="last" hidden><p>一顿饭，四小时转瞬即逝，你记一段，我补一句，拼凑出当年的师达快乐时光，真的太美好了。大家都要好好的，明年再聚！</p><p>（ps：今晚关键词，那会儿还没开智）</p></div><div class="page-meter" aria-hidden="true"><i></i></div><div class="turn"><button id="prev">上一页</button><button id="pause">暂停</button><span id="count" aria-live="polite"></span><button id="next">下一页</button></div></section></main><p class="album-lyrics" aria-label="歌曲字幕"><span class="cue"></span><span class="cue"></span></p></div>
+<span class="transport" aria-hidden="true"></span></button></aside><main><section class="cover" id="cover"><p>北京市师达中学</p><div class="coverprint"><img src="photos/campus-2353.webp" alt="雪中的师达学校教学楼" fetchpriority="high"></div><h1>班级纪念册</h1><p>2007 届 9 班</p><button id="enter">进入相册</button></section><section class="page" id="page" hidden><div class="head"><button id="back">返回封面</button></div><figure class="photo"><div id="spread"></div><figcaption id="caption"></figcaption></figure><div class="last" id="last" hidden><p>一顿饭，四小时转瞬即逝，你记一段，我补一句，拼凑出当年的师达快乐时光，真的太美好了。大家都要好好的，明年再聚！</p><p>（ps：今晚关键词，那会儿还没开智）</p></div><div class="page-meter" aria-hidden="true"><i></i></div><div class="turn"><button id="prev">上一页</button><button id="pause">暂停</button><span id="count" aria-live="polite"></span><button id="next">下一页</button></div></section></main><p class="album-lyrics" aria-label="歌曲字幕"><span class="cue"></span><span class="lyric-wave" aria-hidden="true"></span></p></div>
 <script>
 const $=s=>document.querySelector(s);
 const photos=[["photos/campus-2344.webp", "北京市师达中学 2007 届初三（9）班毕业合影"], ["photos/campus-2314.webp", "穿蓝色校服举手的同学"], ["photos/campus-2322.webp", "车里的自拍"], ["photos/campus-2323.webp", "石墙旁的同学"], ["photos/campus-2324.webp", "反戴棒球帽的同学"], ["photos/campus-2326.webp", "坐在气球旁回头笑的同学"], ["photos/campus-2327.webp", "戴墨镜的同学"], ["photos/classroom-group.webp", "教室里的集体合影"], ["photos/campus-2328.webp", "树前留影"], ["photos/campus-2329.webp", "教室里的同学"], ["photos/campus-2330.webp", "课桌前比耶"], ["photos/campus-2331.webp", "三个同学搭着肩合影"], ["photos/campus-2332.webp", "上下铺旁的双人合影"], ["photos/campus-2333.webp", "张开双臂的同学"], ["photos/campus-2335.webp", "写满板书的黑板前"], ["photos/campus-2336.webp", "摊着课本的课桌前"], ["photos/campus-2337.webp", "在教室里比耶"], ["photos/campus-2338.webp", "戴眼镜的同学坐在课桌旁"], ["photos/campus-2339.webp", "在宿舍里双手比耶"], ["photos/campus-2340.webp", "穿红白上衣的同学"], ["photos/campus-2341.webp", "课桌边的双人合影"], ["photos/campus-2342.webp", "宿舍里两个人摆姿势"], ["photos/campus-2343.webp", "绿窗帘前的合影"], ["photos/campus-2348.webp", "窗前的两位同学"], ["photos/campus-2356.webp", "讲台前的同学"], ["photos/campus-2352.webp", "黑板报前的双人合影"], ["photos/campus-2359.webp", "校园长椅上的三人合影"], ["photos/campus-2358.webp", "宿舍门前的同学"], ["photos/campus-2353.webp", "雪中的校园"], ["photos/campus-2361.webp", "教室窗边的同学"], ["photos/campus-2360.webp", "同学们在台上合唱"], ["photos/campus-2368.webp", "在走廊里比耶"], ["photos/campus-2367.webp", "课桌前低头写字"], ["photos/campus-2366.webp", "教室新闻角旁的同学"], ["photos/campus-2365.webp", "宿舍里的双人合影"], ["photos/campus-2363.webp", "课桌旁笑着的同学"], ["photos/teachers-day-2008.webp", "2008 年教师节回母校的合影"], ["photos/reunion-2025.webp", "9班2025年小聚"], ["photos/reunion-2026.webp", "2026 年 12 月 5 日师达九班同学聚会合影"]];
@@ -202,32 +213,46 @@ for(const type of ['click','touchend','keydown','WeixinJSBridgeReady']){
 }
 musicLabel();startMusic();
 const lyricCues = [[16.8,19.9,"春天的花开，秋天的风"],[19.9,23.4,"以及冬天的落阳"],[24.1,27.06,"忧郁的青春，年少的我"],[27.06,30,"曾经无知的这么想"],[30.9,34.02,"风车在四季轮回的歌里"],[34.02,36.84,"它天天地流转"],[37.88,41.04,"风花雪月的诗句里"],[41.04,44.38,"我在年年地成长"],[45.1,48.68,"流水它带走光阴的故事"],[48.68,51.06,"改变了一个人"],[51.88,58.99,"就在那多愁善感而初次等待的青春"],[72.8,75.9,"发黄的相片，古老的信"],[75.9,78.98,"以及褪色的圣诞卡"],[79.7,83.02,"年轻时为你写的歌"],[83.02,86.14,"恐怕你早已忘了吧"],[86.92,90,"过去的誓言就像那"],[90,92.84,"课本里缤纷的书签"],[93.82,96.82,"刻划着多少美丽的诗"],[96.82,100.32,"可是终究是一阵烟"],[100.32,104.6,"流水它带走光阴的故事"],[104.6,106.96,"改变了两个人"],[107.72,114.64,"就在那多愁善感而初次流泪的青春"],[128.74,131.8,"遥远的路程，昨日的梦"],[131.8,134.86,"以及远去的笑声"],[135.6,137.88,"再次的见面"],[137.88,142.2,"我们又历经了多少的路程"],[142.2,145.74,"不再是旧日熟悉的我"],[145.74,148.72,"有着旧日狂热的梦"],[149.62,152.84,"也不是旧日熟悉的你"],[152.84,155.86,"有着依然的笑容"],[156.88,160.52,"流水它带走光阴的故事"],[160.52,162.64,"改变了我们"],[163.72,169.86,"就在那多愁善感而初次回忆的青春"],[170.84,174.4,"流水它带走光阴的故事"],[174.4,176.54,"改变了我们"],[177.66,183.68,"就在那多愁善感而初次回忆的青春"]];
-const lyricLayers = Array.from(document.querySelectorAll('.album-lyrics .cue'));
-const reduceLyrics = matchMedia('(prefers-reduced-motion: reduce)');
-const fadeIn = .88, fadeOut = .92;
-function smooth(value) {
- const x=Math.max(0,Math.min(1,value));
- return x*x*(3-2*x);
+const lyricShape=[[[0.0,0.096,0.78,1.16,1.538,2.093,2.467,2.676,2.844,3.1],[5,9,5,4,2,5,3,3,2,5,10,6,4,4,7,6,4,5,2,4,3,4,2,10,8,7,6,6,6,4,2,2,6,5,4,2,4,10,7,3,2,4,2,3,2,4,5,4]],[[0.0,0.72,0.88,1.16,1.42,1.76,2.22,3.5],[2,2,7,3,2,2,2,8,6,2,5,8,4,5,9,3,5,4,5,4,3,2,2,3,3,7,10,10,8,5,7,5,3,2,9,4,3,5,10,8,4,2,3,3,2,3,3,2]],[[0.0,0.33,0.66,1.0,1.46,1.84,2.24,2.52,2.66,2.96],[2,2,2,3,9,10,10,6,3,3,4,5,6,3,5,4,4,2,4,8,7,7,5,6,5,5,4,2,2,4,2,3,4,10,6,4,4,2,5,7,7,3,2,2,6,5,4,8]],[[0.0,0.44,0.68,1.08,1.3,1.54,1.92,2.3,2.94],[9,4,3,2,2,7,5,3,2,5,6,4,4,4,10,4,4,2,2,3,3,2,2,4,4,3,2,4,10,4,4,2,2,3,2,2,2,3,10,2,2,2,9,6,4,4,6,4]],[[0.0,0.612,0.904,1.156,1.432,1.79,2.172,2.466,2.652,2.814,3.12],[3,8,3,7,4,3,2,7,10,4,3,4,6,10,8,5,5,8,9,3,2,10,4,4,2,3,3,2,2,2,4,4,4,3,8,9,6,4,2,5,5,2,2,5,5,5,5,5]],[[0.0,0.54,0.827,1.15,1.513,1.97,2.82],[9,6,3,2,2,3,5,6,2,3,9,8,8,3,5,10,6,5,6,7,3,4,5,3,4,5,5,4,4,7,10,6,7,7,2,4,4,4,2,3,10,4,2,2,8,9,7,5]],[[0.0,0.68,0.98,1.26,1.72,2.08,2.5,2.82,3.16],[2,2,2,2,4,2,2,7,10,8,5,9,9,9,9,4,4,4,4,4,4,10,5,7,5,3,6,4,2,2,3,4,2,2,10,4,3,5,4,5,4,2,4,5,7,5,4,7]],[[0.0,0.4,0.64,0.98,1.28,1.58,2.04,3.34],[6,2,2,2,7,3,2,4,6,6,4,4,9,6,5,4,3,4,3,2,3,5,4,2,4,10,4,5,3,5,6,5,5,8,4,5,2,9,10,7,6,9,9,7,7,7,10,9]],[[0.0,0.486,0.792,1.164,1.504,1.79,2.076,2.416,2.692,3.064,3.58],[5,3,2,4,10,6,5,2,5,5,4,5,7,7,5,9,10,8,7,5,4,3,2,7,7,4,2,10,7,5,2,2,3,3,2,6,5,2,3,7,7,9,6,5,4,3,2,6]],[[0.0,0.36,0.58,0.9,1.24,1.58,2.38],[6,5,3,8,10,9,6,3,3,5,6,5,7,3,3,7,7,9,4,2,2,4,8,7,6,3,2,2,4,4,3,3,6,10,7,8,7,4,5,10,6,4,4,3,2,4,2,2]],[[0.0,0.6,0.98,1.24,1.62,2.08,2.42,2.72,2.98,3.34,3.84,4.14,4.5,4.72,5.3,7.11],[2,2,2,7,4,8,5,7,5,8,10,7,3,5,2,6,3,7,7,9,5,8,5,4,2,2,2,7,5,10,6,6,4,4,6,6,4,4,7,8,9,9,10,9,8,7,7,6]],[[0.0,0.0,0.74,1.0,1.28,1.64,2.16,2.46,2.62,3.1],[6,5,5,2,7,3,2,3,10,9,8,9,4,9,6,4,3,3,2,3,2,3,10,8,6,3,3,3,2,2,2,7,4,5,2,10,9,6,6,6,2,2,2,2,2,4,4,2]],[[0.0,0.35,0.7,1.02,1.4,1.6,2.02,2.48,3.08],[2,6,4,2,2,2,5,7,4,2,2,4,3,3,8,9,4,4,2,2,4,5,2,3,3,4,2,2,8,10,7,5,3,3,2,2,4,10,6,2,3,5,10,8,8,8,8,7]],[[0.0,0.64,1.0,1.3,1.74,2.22,2.54,3.04,3.32],[2,3,2,2,2,2,2,2,7,10,8,5,6,4,3,5,3,3,4,6,6,9,8,4,3,4,4,5,3,2,3,2,3,2,10,8,8,8,6,4,5,2,2,2,6,6,4,10]],[[0.0,0.42,0.74,0.98,1.28,1.58,1.98,2.38,3.12],[6,4,4,2,4,5,2,2,8,6,6,4,10,5,2,2,2,8,9,6,4,4,3,3,2,2,10,8,8,3,2,2,2,2,4,10,6,5,2,8,7,6,8,7,6,6,6,5]],[[0.0,0.668,0.915,1.245,1.77,2.207,2.53,2.897,3.08],[6,2,9,2,2,3,10,9,9,9,2,3,6,5,2,4,4,3,2,2,10,6,3,3,2,3,3,2,3,5,4,3,3,9,9,5,4,2,6,4,3,2,5,7,6,2,2,10]],[[0.0,0.06,0.38,0.7,1.0,1.28,1.56,1.96,2.84],[8,6,2,2,5,4,2,3,3,5,5,5,4,2,10,4,4,4,2,5,5,4,4,2,3,3,4,2,5,10,5,5,3,3,4,4,3,2,9,5,3,2,2,10,5,4,4,2]],[[0.0,0.64,0.94,1.18,1.44,1.7,2.4,2.62,2.74,3.0],[2,2,2,2,3,2,2,3,10,5,6,6,9,6,7,6,2,4,6,3,2,6,10,7,4,4,3,3,2,2,5,4,5,4,2,4,10,3,2,2,2,5,2,4,2,2,5,4]],[[0.0,0.33,0.66,1.16,1.4,1.72,2.16,2.54,3.5],[4,7,8,2,2,2,6,5,2,2,9,6,4,8,6,5,3,3,3,4,2,3,6,5,4,5,8,4,2,4,5,5,2,4,8,5,6,9,10,8,6,6,9,7,6,5,10,10]],[[0.0,1.264,1.54,1.888,2.26,2.52,2.792,3.116,3.408,3.766,4.28],[6,10,7,2,5,7,6,5,7,4,2,10,6,4,3,3,4,2,9,8,5,10,7,6,4,5,2,5,9,4,5,9,6,4,5,4,6,4,5,2,6,8,6,5,6,4,2,4]],[[0.0,0.36,0.54,0.94,1.24,1.8,2.36],[3,2,2,8,10,5,5,4,2,2,2,2,2,2,3,5,7,8,5,3,5,7,9,7,8,5,4,3,3,2,3,5,2,2,10,7,7,9,4,5,10,6,4,4,5,5,4,3]],[[0.0,0.72,1.06,1.32,1.76,2.14,2.54,2.82,3.06,3.46,3.96,4.3,4.54,4.82,5.42,6.92],[2,2,3,2,10,4,8,5,8,2,10,9,8,4,6,2,8,5,9,5,7,3,9,4,4,2,2,4,10,7,8,5,5,3,8,6,5,5,5,3,8,8,9,9,9,5,7,6]],[[0.0,0.64,0.938,1.16,1.673,2.064,2.213,2.48,2.793,3.06],[2,2,2,2,5,4,4,3,10,10,9,8,9,8,10,9,4,5,7,6,5,7,6,7,8,9,4,4,4,2,4,6,6,4,4,2,5,6,8,8,7,4,9,7,8,8,6,6]],[[0.0,0.481,0.653,0.923,1.289,1.571,2.034,3.06],[3,4,2,2,2,2,2,5,6,2,2,4,3,5,6,7,5,6,5,3,8,8,8,4,6,4,2,2,8,9,8,7,7,5,6,5,4,3,4,4,2,2,8,10,10,10,9,8]],[[0.0,0.72,1.08,1.36,1.74,2.28],[4,2,7,6,4,4,2,2,6,2,2,2,9,6,10,7,4,5,5,3,5,5,5,6,3,7,7,6,5,3,2,5,10,10,9,7,7,6,5,4,7,7,3,4,4,6,4,5]],[[0.0,0.21,0.42,0.72,1.1,1.4,1.72,1.94,2.16,2.52,3.04,4.32],[3,10,8,5,5,8,9,7,3,3,3,9,3,2,7,7,5,5,7,3,6,10,8,2,5,7,2,4,3,7,9,5,3,2,2,2,2,10,5,4,5,4,9,7,8,9,8,5]],[[0.0,1.26,1.46,1.8,2.18,2.6,2.94,3.12,3.26,3.54],[6,5,9,5,4,2,8,4,8,3,7,3,2,2,10,5,5,2,9,8,4,2,3,4,2,3,10,7,6,3,4,2,2,2,5,4,2,2,10,7,3,2,2,5,4,6,8,5]],[[0.0,0.58,0.86,1.18,1.46,1.68,2.0,2.38,2.98],[4,2,9,4,2,2,2,7,6,2,2,7,6,5,2,2,10,5,4,4,5,6,6,3,5,8,5,4,4,5,10,9,9,6,2,5,4,3,3,7,8,4,5,4,10,7,7,5]],[[0.0,0.72,0.91,1.1,1.68,2.16,2.46,2.68,2.88,3.22],[2,4,2,2,2,3,2,3,7,10,9,3,3,6,7,4,3,5,5,4,3,8,10,5,6,5,2,4,2,2,2,3,2,2,5,10,4,4,2,3,2,3,5,3,6,5,5,4]],[[0.0,0.48,0.72,1.08,1.38,1.64,2.12,3.02],[9,2,2,2,2,6,3,3,2,3,6,4,2,4,10,7,5,4,4,7,8,9,5,5,5,7,3,2,9,6,5,5,5,6,3,5,6,9,7,6,6,3,10,10,8,7,7,9]],[[0.0,0.54,0.8,1.12,1.56,2.0,2.28,2.56,2.82,3.18,3.64],[4,6,2,2,10,9,6,5,4,6,8,3,7,6,6,3,9,9,9,10,6,3,6,4,8,9,4,2,9,6,4,9,9,2,4,5,7,4,2,7,8,8,10,3,4,2,4,3]],[[0.0,0.38,0.62,0.94,1.53,2.12],[5,5,3,2,3,8,9,6,6,6,2,2,3,6,4,4,2,6,5,6,6,5,4,2,2,8,9,8,5,5,7,6,7,7,4,6,4,2,4,9,8,10,7,9,10,10,6,3]],[[0.0,0.043,0.683,1.012,1.321,1.84,2.368,2.561,2.849,3.22,3.82,4.157,4.456,4.711,5.356,6.14],[2,2,2,5,7,3,10,7,8,8,6,10,8,7,6,7,3,6,9,9,8,5,7,4,9,6,6,4,2,7,3,10,9,9,6,3,8,2,5,3,4,6,8,5,5,9,7,9]],[[0.0,0.32,0.64,1.14,1.54,2.26,2.36,2.64,2.84,3.24,3.56],[2,9,4,2,5,10,8,6,5,7,6,3,4,8,7,5,3,9,8,8,6,2,2,2,2,7,6,4,8,7,4,3,6,6,6,3,8,3,2,2,10,10,9,9,9,8,7,4]],[[0.0,0.336,0.576,0.924,1.492,2.14],[5,6,4,4,2,2,6,10,7,7,5,5,2,3,3,3,3,2,2,5,10,7,5,5,2,2,6,9,6,5,6,5,6,6,5,6,4,5,4,3,9,4,4,4,2,3,10,5]],[[0.0,0.043,0.691,1.072,1.392,1.92,2.416,2.621,2.92,3.264,3.88,4.223,4.516,4.771,5.453,6.02],[6,2,2,2,9,5,5,7,3,7,2,10,10,8,6,2,8,2,7,6,5,9,2,4,3,8,8,8,5,2,7,2,9,5,4,8,5,7,2,8,4,6,5,6,6,2,9,10]]];
+
+const lyricText=document.querySelector('.album-lyrics .cue');
+const lyricWave=document.querySelector('.lyric-wave');
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let lyricIndex=-1, letters=[], bars=[];
+function mountLyric(index){
+ lyricIndex=index;
+ lyricText.replaceChildren();lyricWave.replaceChildren();letters=[];bars=[];
+ if(index<0){lyricText.removeAttribute('aria-label');return;}
+ const line=lyricCues[index][2];
+ lyricText.setAttribute('aria-label',line);
+ for(const c of line){
+  const glyph=document.createElement('span');
+  glyph.className='lyric-glyph';glyph.textContent=c;glyph.dataset.glyph=c;
+  glyph.setAttribute('aria-hidden','true');
+  lyricText.append(glyph);
+  if(!/[，。！？、\s]/u.test(c))letters.push(glyph);
+ }
+ for(const height of lyricShape[index][1]){
+  const bar=document.createElement('i');bar.style.height=height+'px';
+  bars.push(bar);lyricWave.append(bar);
+ }
 }
-function drawLyric() {
+function drawLyric(){
  const t=bgm.currentTime;
- const active=[false,false];
- lyricCues.forEach(([start,end,text],index)=>{
-  // Anticipate the beat at connected lines; preserve the silence before a verse.
-  const connected=index>0 && start-lyricCues[index-1][1]<.5;
-  const begin=start-(connected?.38:0);
-  const next=lyricCues[index+1];
-  const finish=end+(next && next[0]-end<.5?.42:.17);
-  if(t<begin || t>=finish)return;
-  const enter=smooth((t-begin)/fadeIn), exit=1-smooth((finish-t)/fadeOut);
-  const layer=lyricLayers[index%2];
-  active[index%2]=true;
-  if(layer.textContent!==text)layer.textContent=text;
-  layer.style.opacity=((1-exit)*enter).toFixed(3);
-  const y=reduceLyrics.matches?0:((1-enter)*1.35-exit*1.35);
-  layer.style.transform='translate3d(0,'+y.toFixed(3)+'em,0)';
+ const index=lyricCues.findIndex(([a,b])=>t>=a&&t<b);
+ if(index!==lyricIndex)mountLyric(index);
+ if(index<0)return;
+ const [a,b]=lyricCues[index],elapsed=t-a;
+ const opacity=Math.max(0,Math.min(1,elapsed/.4,(b-t)/.55));
+ lyricText.style.opacity=opacity;lyricWave.style.opacity=opacity*.9;
+ const marks=lyricShape[index][0];
+ letters.forEach((glyph,k)=>{
+  const fraction=Math.max(0,Math.min(1,(elapsed-marks[k])/Math.max(.025,marks[k+1]-marks[k])));
+  glyph.style.setProperty('--unlit',(motionPreference.matches?0:100*(1-fraction)).toFixed(1)+'%');
+  glyph.classList.toggle('hot',fraction>0&&fraction<1);
  });
- lyricLayers.forEach((layer,i)=>{if(!active[i] && layer.textContent){layer.textContent='';layer.style.opacity='0';}});
+ const head=Math.min(bars.length-1,Math.floor(elapsed/(b-a)*bars.length));
+ bars.forEach((bar,k)=>{bar.className=k===head?'head':k<head?'sung':'';});
 }
 let lyricFrame=0;
 function refreshLyrics() {
