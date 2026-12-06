@@ -69,13 +69,16 @@ main:before{display:none}
 @media(max-width:800px){.album-layout{grid-template-columns:minmax(0,1fr);gap:12px;max-width:680px;padding: max(12px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));align-content:center}.soundtrack{grid-area:1/1;justify-self:end}.record-player{width:auto;padding:5px 12px 5px 6px;gap:9px}.vinyl{width:34px}.track{display:flex;align-items:baseline;gap:7px}.transport{width:12px;height:12px;margin-left:4px}main{grid-area:2/1}.cover{width:min(92%,425px)}}
 @media(prefers-reduced-motion:reduce){.vinyl{animation:none}}
 .album-lyrics{grid-column:1;grid-row:2;align-self:start;min-height:2.8em;margin:0;padding:0 12px;text-align:center;color:#edf1df;font:500 clamp(15px,2.4vw,19px)/1.65 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.055em;text-wrap:balance}.album-layout{row-gap:clamp(12px,2.2vh,24px)}@media(max-width:800px){.album-lyrics{grid-row:3}}
+
+.album-lyrics{display:grid;place-items:center;min-height:4.6em;position:relative;isolation:isolate;overflow:hidden;color:#f5f1dc;font-size:clamp(17px,3.8vw,23px);font-weight:550}
+.album-lyrics .cue{grid-area:1/1;display:block;width:100%;opacity:0;line-height:1.55;will-change:transform,opacity;pointer-events:none}
 </style><script defer src="vendor/three.min.js"></script><script defer src="paper.js"></script></head><body><audio id="bgm" src="music/story-of-time.mp3" preload="auto" autoplay loop></audio>
 <script>document.getElementById('bgm').play().catch(()=>{});</script>
 <div class="album-layout"><aside class="soundtrack" aria-label="纪念册音乐">
 <button class="record-player" id="song" type="button" aria-controls="bgm" aria-label="播放光阴的故事">
 <span class="vinyl" aria-hidden="true"><i></i></span>
 <span class="track"><strong>光阴的故事</strong><small>罗大佑</small></span>
-<span class="transport" aria-hidden="true"></span></button></aside><main><section class="cover" id="cover"><p>北京市师达中学</p><div class="coverprint"><img src="photos/campus-2353.webp" alt="雪中的师达学校教学楼" fetchpriority="high"></div><h1>班级纪念册</h1><p>2007 届 9 班</p><button id="enter">进入相册</button></section><section class="page" id="page" hidden><div class="head"><button id="back">返回封面</button></div><figure class="photo"><div id="spread"></div><figcaption id="caption"></figcaption></figure><div class="last" id="last" hidden><p>一顿饭，四小时转瞬即逝，你记一段，我补一句，拼凑出当年的师达快乐时光，真的太美好了。大家都要好好的，明年再聚！</p><p>（ps：今晚关键词，那会儿还没开智）</p></div><div class="page-meter" aria-hidden="true"><i></i></div><div class="turn"><button id="prev">上一页</button><button id="pause">暂停</button><span id="count" aria-live="polite"></span><button id="next">下一页</button></div></section></main><p class="album-lyrics" aria-label="歌曲字幕"><span id="lyric-line"></span></p></div>
+<span class="transport" aria-hidden="true"></span></button></aside><main><section class="cover" id="cover"><p>北京市师达中学</p><div class="coverprint"><img src="photos/campus-2353.webp" alt="雪中的师达学校教学楼" fetchpriority="high"></div><h1>班级纪念册</h1><p>2007 届 9 班</p><button id="enter">进入相册</button></section><section class="page" id="page" hidden><div class="head"><button id="back">返回封面</button></div><figure class="photo"><div id="spread"></div><figcaption id="caption"></figcaption></figure><div class="last" id="last" hidden><p>一顿饭，四小时转瞬即逝，你记一段，我补一句，拼凑出当年的师达快乐时光，真的太美好了。大家都要好好的，明年再聚！</p><p>（ps：今晚关键词，那会儿还没开智）</p></div><div class="page-meter" aria-hidden="true"><i></i></div><div class="turn"><button id="prev">上一页</button><button id="pause">暂停</button><span id="count" aria-live="polite"></span><button id="next">下一页</button></div></section></main><p class="album-lyrics" aria-label="歌曲字幕"><span class="cue"></span><span class="cue"></span></p></div>
 <script>
 const $=s=>document.querySelector(s);
 const photos=[["photos/campus-2344.webp", "北京市师达中学 2007 届初三（9）班毕业合影"], ["photos/campus-2314.webp", "穿蓝色校服举手的同学"], ["photos/campus-2322.webp", "车里的自拍"], ["photos/campus-2323.webp", "石墙旁的同学"], ["photos/campus-2324.webp", "反戴棒球帽的同学"], ["photos/campus-2326.webp", "坐在气球旁回头笑的同学"], ["photos/campus-2327.webp", "戴墨镜的同学"], ["photos/classroom-group.webp", "教室里的集体合影"], ["photos/campus-2328.webp", "树前留影"], ["photos/campus-2329.webp", "教室里的同学"], ["photos/campus-2330.webp", "课桌前比耶"], ["photos/campus-2331.webp", "三个同学搭着肩合影"], ["photos/campus-2332.webp", "上下铺旁的双人合影"], ["photos/campus-2333.webp", "张开双臂的同学"], ["photos/campus-2335.webp", "写满板书的黑板前"], ["photos/campus-2336.webp", "摊着课本的课桌前"], ["photos/campus-2337.webp", "在教室里比耶"], ["photos/campus-2338.webp", "戴眼镜的同学坐在课桌旁"], ["photos/campus-2339.webp", "在宿舍里双手比耶"], ["photos/campus-2340.webp", "穿红白上衣的同学"], ["photos/campus-2341.webp", "课桌边的双人合影"], ["photos/campus-2342.webp", "宿舍里两个人摆姿势"], ["photos/campus-2343.webp", "绿窗帘前的合影"], ["photos/campus-2348.webp", "窗前的两位同学"], ["photos/campus-2356.webp", "讲台前的同学"], ["photos/campus-2352.webp", "黑板报前的双人合影"], ["photos/campus-2359.webp", "校园长椅上的三人合影"], ["photos/campus-2358.webp", "宿舍门前的同学"], ["photos/campus-2353.webp", "雪中的校园"], ["photos/campus-2361.webp", "教室窗边的同学"], ["photos/campus-2360.webp", "同学们在台上合唱"], ["photos/campus-2368.webp", "在走廊里比耶"], ["photos/campus-2367.webp", "课桌前低头写字"], ["photos/campus-2366.webp", "教室新闻角旁的同学"], ["photos/campus-2365.webp", "宿舍里的双人合影"], ["photos/campus-2363.webp", "课桌旁笑着的同学"], ["photos/teachers-day-2008.webp", "2008 年教师节回母校的合影"], ["photos/reunion-2025.webp", "9班2025年小聚"], ["photos/reunion-2026.webp", "2026 年 12 月 5 日师达九班同学聚会合影"]];
@@ -199,15 +202,34 @@ for(const type of ['click','touchend','keydown','WeixinJSBridgeReady']){
 }
 musicLabel();startMusic();
 const lyricCues = [[16.8,19.9,"春天的花开，秋天的风"],[19.9,23.4,"以及冬天的落阳"],[24.1,27.06,"忧郁的青春，年少的我"],[27.06,30,"曾经无知的这么想"],[30.9,34.02,"风车在四季轮回的歌里"],[34.02,36.84,"它天天地流转"],[37.88,41.04,"风花雪月的诗句里"],[41.04,44.38,"我在年年地成长"],[45.1,48.68,"流水它带走光阴的故事"],[48.68,51.06,"改变了一个人"],[51.88,58.99,"就在那多愁善感而初次等待的青春"],[72.8,75.9,"发黄的相片，古老的信"],[75.9,78.98,"以及褪色的圣诞卡"],[79.7,83.02,"年轻时为你写的歌"],[83.02,86.14,"恐怕你早已忘了吧"],[86.92,90,"过去的誓言就像那"],[90,92.84,"课本里缤纷的书签"],[93.82,96.82,"刻划着多少美丽的诗"],[96.82,100.32,"可是终究是一阵烟"],[100.32,104.6,"流水它带走光阴的故事"],[104.6,106.96,"改变了两个人"],[107.72,114.64,"就在那多愁善感而初次流泪的青春"],[128.74,131.8,"遥远的路程，昨日的梦"],[131.8,134.86,"以及远去的笑声"],[135.6,137.88,"再次的见面"],[137.88,142.2,"我们又历经了多少的路程"],[142.2,145.74,"不再是旧日熟悉的我"],[145.74,148.72,"有着旧日狂热的梦"],[149.62,152.84,"也不是旧日熟悉的你"],[152.84,155.86,"有着依然的笑容"],[156.88,160.52,"流水它带走光阴的故事"],[160.52,162.64,"改变了我们"],[163.72,169.86,"就在那多愁善感而初次回忆的青春"],[170.84,174.4,"流水它带走光阴的故事"],[174.4,176.54,"改变了我们"],[177.66,183.68,"就在那多愁善感而初次回忆的青春"]];
-const lyricLine = document.getElementById('lyric-line');
-let lyricFrame = 0;
-function drawLyric() {
- const time = bgm.currentTime;
- const cue = lyricCues.find(([start,end]) => time >= start && time < end);
- const line = cue ? cue[2] : '';
- if (lyricLine.textContent !== line) lyricLine.textContent = line;
- lyricLine.style.opacity = cue ? Math.max(0, Math.min(1,(time-cue[0])/.16,(cue[1]-time)/.24)) : 0;
+const lyricLayers = Array.from(document.querySelectorAll('.album-lyrics .cue'));
+const reduceLyrics = matchMedia('(prefers-reduced-motion: reduce)');
+const fadeIn = .88, fadeOut = .92;
+function smooth(value) {
+ const x=Math.max(0,Math.min(1,value));
+ return x*x*(3-2*x);
 }
+function drawLyric() {
+ const t=bgm.currentTime;
+ const active=[false,false];
+ lyricCues.forEach(([start,end,text],index)=>{
+  // Anticipate the beat at connected lines; preserve the silence before a verse.
+  const connected=index>0 && start-lyricCues[index-1][1]<.5;
+  const begin=start-(connected?.38:0);
+  const next=lyricCues[index+1];
+  const finish=end+(next && next[0]-end<.5?.42:.17);
+  if(t<begin || t>=finish)return;
+  const enter=smooth((t-begin)/fadeIn), exit=1-smooth((finish-t)/fadeOut);
+  const layer=lyricLayers[index%2];
+  active[index%2]=true;
+  if(layer.textContent!==text)layer.textContent=text;
+  layer.style.opacity=((1-exit)*enter).toFixed(3);
+  const y=reduceLyrics.matches?0:((1-enter)*1.35-exit*1.35);
+  layer.style.transform='translate3d(0,'+y.toFixed(3)+'em,0)';
+ });
+ lyricLayers.forEach((layer,i)=>{if(!active[i] && layer.textContent){layer.textContent='';layer.style.opacity='0';}});
+}
+let lyricFrame=0;
 function refreshLyrics() {
  cancelAnimationFrame(lyricFrame);
  drawLyric();
